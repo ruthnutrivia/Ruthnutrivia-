@@ -60,7 +60,7 @@ const carruseles = [
       { tipo: 'impacto', pill: 'Si te reconoces', grande: '3', titulo: 'o más señales', texto: 'No lo normalices.', cursiva: 'Tiene diagnóstico y tiene tratamiento.' },
       { tipo: 'tarjetas', kicker: 'Qué puedes hacer', titulo: 'Tu primer *paso*', icono: '✓', tarjetas: [
         ['Apunta tus síntomas', 'Qué notas, cuándo aparece y qué habías comido.'],
-        ['Consulta con un profesional', 'El diagnóstico lo hace tu médico; la alimentación, una dietista especializada.'],
+        ['Consulta con un profesional', 'Una dietista especializada te ayuda a entender qué hay detrás de tus síntomas.'],
         ['No quites alimentos por tu cuenta', 'Cuantos más quitas sin criterio, más miedo a comer.'],
       ] },
       { tipo: 'cierre', titulo: '¿Cuántas te pasan a ti?', texto: 'Cuéntamelo en comentarios y guárdalo para no olvidarlo.', boton: ['Comenta tu', 'NÚMERO'] },
