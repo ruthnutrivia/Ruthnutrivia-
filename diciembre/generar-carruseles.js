@@ -160,7 +160,7 @@ const carruseles = [
   {
     carpeta: '2026-12-09-menu-semana',
     slides: [
-      { tipo: 'portada', foto: 'IMG_9786-zoom.jpg', pos: 'center 0%', abajo: true, partido: true, bajo: true, pill: 'Menú de la semana', pre: 'Te dejo mi menú…', titulo: '5 comidas para no llegar *hinchada* a Navidad', sub: 'Fáciles y para llevar en táper 🎄' },
+      { tipo: 'portada', foto: 'IMG_9786-zoom.jpg', pos: 'center 0%', abajo: true, partido: true, bajo: true, pill: 'Menú de la semana', pre: 'Te dejo mi menú…', titulo: '5 comidas para no llegar *hinchada* a Navidad', sub: 'Guárdalo para tu próxima compra 📌' },
       { tipo: 'tarjetas', kicker: 'Lunes', titulo: 'Arroz con pollo y *calabacín*', icono: '→', tarjetas: [
         ['Ingredientes', 'Arroz, pechuga de pollo, calabacín, pimentón dulce y aceite de oliva.'],
         ['Cómo', 'Saltea el pollo y el calabacín a dados y mézclalos con el arroz cocido.'],
