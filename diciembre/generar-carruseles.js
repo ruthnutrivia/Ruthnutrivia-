@@ -157,6 +157,43 @@ const carruseles = [
       { tipo: 'cierre', titulo: '¿Quieres empezar en enero?', texto: 'Te cuento todo por privado.', boton: ['Escríbeme la palabra', '«ENERO»'] },
     ],
   },
+  {
+    carpeta: '2026-12-09-menu-semana',
+    slides: [
+      { tipo: 'portada', foto: 'IMG_9786-zoom.jpg', pos: 'center 0%', abajo: true, partido: true, bajo: true, pill: 'Menú de la semana', pre: 'Te dejo mi menú…', titulo: '5 comidas para no llegar *hinchada* a Navidad', sub: 'Fáciles y para llevar en táper 🎄' },
+      { tipo: 'tarjetas', kicker: 'Lunes', titulo: 'Arroz con pollo y *calabacín*', icono: '→', tarjetas: [
+        ['Ingredientes', 'Arroz, pechuga de pollo, calabacín, pimentón dulce y aceite de oliva.'],
+        ['Cómo', 'Saltea el pollo y el calabacín a dados y mézclalos con el arroz cocido.'],
+        ['Por qué ayuda', 'Plato completo y suave. Lo dejas hecho el domingo.'],
+      ] },
+      { tipo: 'tarjetas', kicker: 'Martes', titulo: 'Salmón al horno con patata y *judías verdes*', icono: '→', tarjetas: [
+        ['Ingredientes', 'Salmón, patata, judías verdes, limón y aceite de oliva.'],
+        ['Cómo', 'Todo junto al horno, 20 minutos a 200 °C.'],
+        ['Por qué ayuda', 'Omega-3 y verdura cocinada, que se tolera mejor que la cruda.'],
+      ] },
+      { tipo: 'tarjetas', kicker: 'Miércoles', titulo: 'Bol de quinoa con *huevo*', icono: '→', tarjetas: [
+        ['Ingredientes', 'Quinoa, huevo duro, zanahoria rallada, espinacas baby y aceitunas.'],
+        ['Cómo', 'Cuece la quinoa y el huevo la noche antes y monta el bol en el táper.'],
+        ['Por qué ayuda', 'Rápido, se come frío y es perfecto para la oficina.'],
+      ] },
+      { tipo: 'tarjetas', kicker: 'Jueves', titulo: 'Merluza con arroz y *zanahoria*', icono: '→', tarjetas: [
+        ['Ingredientes', 'Merluza, arroz, zanahoria, perejil y aceite de oliva.'],
+        ['Cómo', 'Merluza a la plancha y zanahoria salteada en la misma sartén.'],
+        ['Por qué ayuda', 'Muy digestivo, ideal los días que notas la tripa más sensible.'],
+      ] },
+      { tipo: 'tarjetas', kicker: 'Viernes', titulo: 'Tortilla de patata *sin cebolla*', icono: '→', tarjetas: [
+        ['Ingredientes', 'Huevos, patata, canónigos, tomate y aceite de oliva.'],
+        ['Cómo', 'Tortilla de patata de siempre, sin cebolla, con ensalada al lado.'],
+        ['Por qué ayuda', 'Para terminar la semana con algo que apetece 😄'],
+      ] },
+      { tipo: 'tarjetas', kicker: 'Mis trucos', titulo: 'Para que te sienten *mejor*', icono: 'num', tarjetas: [
+        ['Cocina el domingo', 'Deja preparadas 2 o 3 comidas y te olvidas entre semana.'],
+        ['Verdura mejor cocinada', 'Salteada, al horno o al vapor se digiere mejor que cruda.'],
+        ['Come despacio', 'Aunque sea en la oficina: 20 minutos sin pantallas.'],
+      ] },
+      { tipo: 'cierre', titulo: '¿Quieres tu menú adaptado a ti?', texto: 'Es una guía general: cada intestino es distinto. Guárdalo para tu próxima compra 📌', boton: ['Escríbeme la palabra', '«MENÚ»'] },
+    ],
+  },
 ];
 
 const CSS = `
