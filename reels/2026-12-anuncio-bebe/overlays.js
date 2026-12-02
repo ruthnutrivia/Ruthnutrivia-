@@ -34,10 +34,6 @@ const CSS = `@import url('https://fonts.googleapis.com/css2?family=Playfair+Disp
 const pages = [];
 pages.push({ f: 'hook.png', a: 0.30, z: 3.39, html: `<div class="hook"><div style="font-size:96px">«¿Y para cuándo</div><div style="font-size:96px">esperas el</div><div style="font-size:190px;font-weight:700">BEBÉ?» 🙄</div></div>` });
 subs.forEach(([a, z, t], i) => pages.push({ f: `sub-${String(i).padStart(2, '0')}.png`, a, z, html: `<div class="sub">${t}</div>` }));
-pages.push({ f: 'st-reloj.png', a: 7.70, z: 12.60, html: `<div class="sticker" style="right:70px;top:170px">⏰</div>` });
-pages.push({ f: 'st-plato.png', a: 12.60, z: 18.40, html: `<div class="sticker" style="right:70px;top:170px">🍽️</div>` });
-pages.push({ f: 'st-hoja.png', a: 18.40, z: 23.60, html: `<div class="sticker" style="right:70px;top:170px">🌿</div>` });
-pages.push({ f: 'st-cta.png', a: 23.60, z: 26.75, html: `<div class="pill"><span>Sígueme · <b>@ruthjimenez.nutrivia</b></span></div>` });
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   for (const pg of pages) {

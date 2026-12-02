@@ -1,27 +1,53 @@
-# Monta el anuncio en un solo paso: cortes con zoom alterno, audio limpio y normalizado, textos y stickers.
+# Anuncio «¿Y para cuándo esperas el bebé?» con b-roll a pantalla completa y la voz de Ruth en off.
 import json, subprocess
 OFF = 0.30
-# tramos (en el clip original) y zoom de cada uno: zoom alterno = sensación de varios planos
-tramos = [(0.30, 3.39, 1.00), (3.39, 7.70, 1.12), (7.70, 12.60, 1.00), (12.60, 18.40, 1.12),
-          (18.40, 23.60, 1.00), (23.60, 26.75, 1.10)]
-plan = json.load(open('ov/plan.json'))
+SOFA = '../2026-11-25-sibo-vuelve/original-sofa-2.mov'
+CAMINA = '../2026-11-25-sibo-vuelve/clip-camina.mp4'
+FOTO = '../../diciembre/fotos/IMG_6186.jpg'
+FULL = "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920"
+# (tipo, inicio_en_c, fin_en_c, params). La voz siempre es la de c.mp4 de 0.30 a 26.75.
+plan_v = [
+  ('cara', 0.30, 3.39, 1.00),                     # gancho
+  ('cara', 3.39, 7.70, 1.12),                     # «si te lo han preguntado…»
+  ('broll', 7.70, 10.15, (SOFA, 10.0)),           # «hinchazón que va a más» → mano en la tripa
+  ('cara', 10.15, 12.60, 1.00),                   # «no es normal, ni es culpa tuya»
+  ('cara', 12.60, 15.05, 1.12),                   # «y comer cada vez menos no la arregla»
+  ('broll', 15.05, 18.40, (SOFA, 14.3)),          # «más cansada y con más hambre» → tumbada, tapada
+  ('foto', 18.40, 21.85, FOTO),                   # «entender qué le pasa a tu digestión» → tú trabajando
+  ('broll', 21.85, 23.60, (CAMINA, 0.4)),         # «y eso se puede trabajar» → paseo
+  ('cara', 23.60, 26.75, 1.08),                   # «sígueme…»
+]
+inputs = ['-i', 'c.mp4']; idx = {'c.mp4': 0}
+def inp(path, extra=None):
+    key = path + (str(extra) if extra else '')
+    if key not in idx:
+        idx[key] = len(idx); inputs.extend((extra or []) + ['-i', path])
+    return idx[key]
 fc = []
-for i, (a, z, k) in enumerate(tramos):
-    w = int(1080 * k) // 2 * 2; h = int(1920 * k) // 2 * 2
-    # el zoom se centra un poco más arriba, en la cara
-    fc.append(f"[0:v]trim={a}:{z},setpts=PTS-STARTPTS,scale={w}:{h}:flags=lanczos,crop=1080:1920:(iw-1080)/2:(ih-1920)*0.35,setsar=1[v{i}]")
-    fc.append(f"[0:a]atrim={a}:{z},asetpts=PTS-STARTPTS[a{i}]")
-fc.append("".join(f"[v{i}][a{i}]" for i in range(len(tramos))) + f"concat=n={len(tramos)}:v=1:a=1[vc][ac]")
-fc.append("[vc]hqdn3d=1.2:1.2:3:3,unsharp=5:5:0.7:5:5:0,eq=saturation=1.05:contrast=1.03,fps=30[vb]")
-fc.append("[ac]highpass=f=80,afftdn=nf=-25,loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
-inputs = ['-i', 'c.mp4']; prev = 'vb'
-for j, s in enumerate(plan):
-    inputs += ['-loop', '1', '-t', '30', '-i', 'ov/' + s['f']]
-    fade = f"[{j+1}:v]format=rgba,fade=t=in:st={s['a']}:d=0.12:alpha=1[o{j}]"
-    fc.append(fade)
-    fc.append(f"[{prev}][o{j}]overlay=enable='between(t,{s['a']},{s['z']})':shortest=0[x{j}]"); prev = f"x{j}"
+for i, (t, a, z, p) in enumerate(plan_v):
+    d = round(z - a, 3)
+    if t == 'cara':
+        w = int(1080 * p) // 2 * 2; h = int(1920 * p) // 2 * 2
+        fc.append(f"[0:v]trim={a}:{z},setpts=PTS-STARTPTS,scale={w}:{h}:flags=lanczos,crop=1080:1920:(iw-1080)/2:(ih-1920)*0.35,fps=30,setsar=1[v{i}]")
+    elif t == 'broll':
+        src, s0 = p; k = inp(src)
+        # ralentizado suave (0.8x) para que el plano respire
+        fit = FULL if src == SOFA else "scale=1350:-2:flags=lanczos,crop=1080:1920:(iw-1080)/2:0"
+        fc.append(f"[{k}:v]trim={s0}:{s0 + d*0.8 + 0.1},setpts=(PTS-STARTPTS)*1.25,{fit},fps=30,trim=0:{d},setpts=PTS-STARTPTS,setsar=1[v{i}]")
+    else:
+        k = inp(p, ['-loop', '1', '-t', '8'])
+        n = int(d * 30)
+        fc.append(f"[{k}:v]scale=1200:2134:force_original_aspect_ratio=increase:flags=lanczos,crop=1200:2134,zoompan=z='1+0.0012*on':x='iw/2-(iw/zoom/2)':y='ih*0.25-(ih/zoom*0.25)':d={n}:s=1080x1920:fps=30,trim=0:{d},setpts=PTS-STARTPTS,setsar=1[v{i}]")
+fc.append("".join(f"[v{i}]" for i in range(len(plan_v))) + f"concat=n={len(plan_v)}:v=1:a=0[vc]")
+fc.append("[vc]hqdn3d=1.2:1.2:3:3,unsharp=5:5:0.6:5:5:0,eq=saturation=1.05:contrast=1.03[vb]")
+fc.append(f"[0:a]atrim={OFF}:26.75,asetpts=PTS-STARTPTS,highpass=f=80,afftdn=nf=-25,loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
+prev = 'vb'
+for j, s in enumerate(json.load(open('ov/plan.json'))):
+    k = inp('ov/' + s['f'], ['-loop', '1', '-t', '30'])
+    fc.append(f"[{k}:v]format=rgba,fade=t=in:st={s['a']}:d=0.12:alpha=1[o{j}]")
+    fc.append(f"[{prev}][o{j}]overlay=enable='between(t,{s['a']},{s['z']})'[x{j}]"); prev = f"x{j}"
 fc.append(f"[{prev}]format=yuv420p[vout]")
-dur = round(tramos[-1][1] - OFF, 2)
+dur = round(26.75 - OFF, 2)
 subprocess.run(['ffmpeg', '-v', 'error', '-y'] + inputs + ['-filter_complex', ';'.join(fc), '-map', '[vout]', '-map', '[aout]',
                 '-t', str(dur), '-c:v', 'libx264', '-crf', '16', '-preset', 'slow', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '192k',
                 '-movflags', '+faststart', 'anuncio-bebe.mp4'], check=True)
