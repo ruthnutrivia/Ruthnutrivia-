@@ -9,12 +9,12 @@ FULL = "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=
 plan_v = [
   ('cara', 0.30, 3.39, 1.00),                     # gancho
   ('cara', 3.39, 7.70, 1.12),                     # «si te lo han preguntado…»
-  ('broll', 7.70, 10.15, (SOFA, 10.0)),           # «hinchazón que va a más» → mano en la tripa
+  ('anim', 7.70, 10.15, 'reloj'),                 # «hinchazón que va a más con las horas» → reloj
   ('cara', 10.15, 12.60, 1.00),                   # «no es normal, ni es culpa tuya»
   ('cara', 12.60, 15.05, 1.12),                   # «y comer cada vez menos no la arregla»
-  ('broll', 15.05, 18.40, (SOFA, 14.3)),          # «más cansada y con más hambre» → tumbada, tapada
-  ('foto', 18.40, 21.85, FOTO),                   # «entender qué le pasa a tu digestión» → tú trabajando
-  ('broll', 21.85, 23.60, (CAMINA, 0.4)),         # «y eso se puede trabajar» → paseo
+  ('anim', 15.05, 18.40, 'bateria'),              # «más cansada y con más hambre» → batería
+  ('anim', 18.40, 21.85, 'libreta'),              # «entender qué le pasa a tu digestión» → libreta
+  ('anim', 21.85, 23.60, 'mejora'),               # «y eso se puede trabajar» → gráfica que sube
   ('cara', 23.60, 26.75, 1.08),                   # «sígueme…»
 ]
 inputs = ['-i', 'c.mp4']; idx = {'c.mp4': 0}
@@ -29,6 +29,9 @@ for i, (t, a, z, p) in enumerate(plan_v):
     if t == 'cara':
         w = int(1080 * p) // 2 * 2; h = int(1920 * p) // 2 * 2
         fc.append(f"[0:v]trim={a}:{z},setpts=PTS-STARTPTS,scale={w}:{h}:flags=lanczos,crop=1080:1920:(iw-1080)/2:(ih-1920)*0.35,fps=30,setsar=1[v{i}]")
+    elif t == 'anim':
+        k = inp(f'anim/{p}/f%04d.png', ['-framerate', '30'])
+        fc.append(f"[{k}:v]trim=0:{d},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=1,trim=0:{d},fps=30,format=yuv420p,setsar=1[v{i}]")
     elif t == 'broll':
         src, s0 = p; k = inp(src)
         # ralentizado suave (0.8x) para que el plano respire
