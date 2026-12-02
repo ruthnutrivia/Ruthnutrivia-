@@ -25,14 +25,14 @@ const CSS = `@import url('https://fonts.googleapis.com/css2?family=Playfair+Disp
 .sub{position:absolute;left:60px;right:60px;top:1250px;text-align:center;font-family:'Playfair Display',serif;font-weight:600;font-size:76px;line-height:1.08;color:#fff4c7;
  transform:scaleX(.86);text-shadow:0 0 3px rgba(0,0,0,.85),0 3px 10px rgba(0,0,0,.6),0 6px 26px rgba(0,0,0,.45)}
 .sub b{font-weight:700}
-.hook{position:absolute;left:40px;right:40px;top:120px;text-align:center;font-family:'Playfair Display',serif;font-weight:600;color:#fff4c7;line-height:1.02;
+.hook{position:absolute;left:40px;right:40px;top:200px;text-align:center;font-family:'Playfair Display',serif;font-weight:600;color:#fff4c7;line-height:1.02;
  transform:scaleX(.84);text-shadow:0 0 3px rgba(0,0,0,.7),0 4px 14px rgba(0,0,0,.55),0 8px 30px rgba(0,0,0,.4)}
 .sticker{position:absolute;font-size:130px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
 .pill{position:absolute;left:0;right:0;top:1490px;text-align:center}
 .pill span{display:inline-block;background:#f2dcd6;color:#5b4033;font-family:Inter,sans-serif;font-weight:600;font-size:40px;padding:18px 40px;border-radius:60px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .pill b{color:#b05e51}`;
 const pages = [];
-pages.push({ f: 'hook.png', a: 0.30, z: 3.39, html: `<div class="hook"><div style="font-size:96px">«¿Y para cuándo</div><div style="font-size:96px">esperas el</div><div style="font-size:190px;font-weight:700">BEBÉ?» 🙄</div></div>` });
+pages.push({ f: 'hook.png', a: 0.30, z: 3.39, html: `<div class="hook"><div style="font-size:104px">¿Y para cuándo</div><div style="font-size:104px">esperas el <b style="font-weight:700">BEBÉ?</b></div></div>` });
 subs.forEach(([a, z, t], i) => pages.push({ f: `sub-${String(i).padStart(2, '0')}.png`, a, z, html: `<div class="sub">${t}</div>` }));
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });

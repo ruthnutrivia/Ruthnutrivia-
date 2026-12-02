@@ -12,9 +12,9 @@ plan_v = [
   ('anim', 7.70, 10.15, 'reloj'),                 # «hinchazón que va a más con las horas» → reloj
   ('cara', 10.15, 12.60, 1.00),                   # «no es normal, ni es culpa tuya»
   ('cara', 12.60, 15.05, 1.12),                   # «y comer cada vez menos no la arregla»
-  ('anim', 15.05, 18.40, 'bateria'),              # «más cansada y con más hambre» → batería
+  ('anim', 15.05, 18.40, 'cansada'),              # «más cansada y con más hambre» → batería
   ('anim', 18.40, 21.85, 'libreta'),              # «entender qué le pasa a tu digestión» → libreta
-  ('anim', 21.85, 23.60, 'mejora'),               # «y eso se puede trabajar» → gráfica que sube
+  ('anim', 21.85, 23.60, 'consulta'),               # «y eso se puede trabajar» → gráfica que sube
   ('cara', 23.60, 26.75, 1.08),                   # «sígueme…»
 ]
 inputs = ['-i', 'c.mp4']; idx = {'c.mp4': 0}
