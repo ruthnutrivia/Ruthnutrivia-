@@ -47,7 +47,7 @@ const carruseles = [
   {
     carpeta: '2026-12-01-sibo-5-senales',
     slides: [
-      { tipo: 'portada', foto: 'IMG_7168-arbol.jpg', pos: 'center 0%', abajo: true, pill: 'SIBO', pre: 'Antes de las comidas de Navidad…', titulo: '5 señales que no debes normalizar', sub: '¿Cuántas te pasan a ti? 🎄' },
+      { tipo: 'portada', foto: 'IMG_6186.jpg', pos: 'center 20%', abajo: true, deco: true, pill: 'SIBO', pre: 'Antes de que lleguen las comidas de Navidad…', titulo: '5 señales que no debes normalizar', sub: '¿Cuántas te pasan a ti? 🎄' },
       { tipo: 'tarjetas', kicker: 'Señales del SIBO', titulo: 'Lo que tu tripa *te está diciendo*', icono: 'num', tarjetas: [
         ['Te hinchas a lo largo del día', 'Por la mañana bien; por la tarde, el pantalón ya aprieta.'],
         ['Gases y eructos frecuentes', 'Aunque comas poco y despacio.'],
@@ -276,7 +276,7 @@ function slideHTML(s) {
     return `<div class="s portada"><img class="${s.arriba ? 'claro' : ''}" src="${foto(s.foto)}" style="object-position:${s.pos}"><div class="velo${s.partido ? ' partido' : (s.abajo ? ' abajo' : '')}${s.arriba ? ' arriba' : ''}"></div>
       ${s.partido ? `<div class="txt"><span class="pill">${s.pill}</span><div class="pre">${s.pre}</div></div>` : ''}
       <div class="txt${s.abajo ? ' abajo' : ''}${s.partido && !s.bajo ? ' alto' : ''}">${s.partido ? '' : `<span class="pill">${s.pill}</span><div class="pre">${s.pre}</div>`}<h1>${fmt(s.titulo)}</h1>${s.sub ? `<div class="raya"></div><div class="sub">${s.sub}</div>` : ''}</div>
-      <div class="handle">@ruthjimenez.nutrivia</div><div class="flecha">→</div></div>`;
+      ${s.deco ? fs.readFileSync(path.join(DIR, 'deco-navidad.svg'), 'utf8') : ''}<div class="handle">@ruthjimenez.nutrivia</div><div class="flecha">→</div></div>`;
   }
   if (s.tipo === 'tarjetas') {
     const ini = s.inicio || 1;
