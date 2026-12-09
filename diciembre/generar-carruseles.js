@@ -47,7 +47,7 @@ const carruseles = [
   {
     carpeta: '2026-12-01-sibo-5-senales',
     slides: [
-      { tipo: 'portada', foto: 'DSC_0454.jpg', pos: 'center 20%', abajo: true, pill: 'SIBO', pre: 'Antes de que lleguen las comidas de Navidad…', titulo: '5 señales que no debes normalizar', sub: '¿Cuántas te pasan a ti? 🎄' },
+      { tipo: 'portada', foto: 'IMG_7168-arbol.jpg', pos: 'center 0%', abajo: true, partido: true, bajo: true, pill: 'SIBO', pre: 'Antes de que lleguen las comidas de Navidad…', titulo: '5 señales que no debes normalizar', sub: '¿Cuántas te pasan a ti? 🎄' },
       { tipo: 'tarjetas', kicker: 'Señales del SIBO', titulo: 'Lo que tu tripa *te está diciendo*', icono: 'num', tarjetas: [
         ['Te hinchas a lo largo del día', 'Por la mañana bien; por la tarde, el pantalón ya aprieta.'],
         ['Gases y eructos frecuentes', 'Aunque comas poco y despacio.'],
