@@ -87,14 +87,8 @@ const carruseles = [
   {
     carpeta: '2026-12-08-menu-navidad',
     slides: [
-      { tipo: 'portada', foto: 'IMG_9790.jpg', pos: 'center 25%', abajo: true, partido: true, pill: 'Navidad sin hinchazón', pre: 'Guárdalo para Nochebuena', titulo: 'Qué comer en Navidad si te *hinchas*', sub: 'Plato a plato, de los aperitivos al turrón.' },
-      { tipo: 'tarjetas', kicker: 'Antes de empezar', titulo: 'No es una lista de *prohibidos*', icono: '→', tarjetas: [
-        ['Es una guía para elegir', 'Con más tranquilidad y menos miedo.'],
-        ['Cada persona tolera cosas distintas', 'Por eso un plan tiene que ser personal.'],
-        ['Si algo te sienta bien, disfrútalo', 'La Navidad también es disfrutar.'],
-      ] },
+      { tipo: 'portada', foto: 'IMG_9790.jpg', pos: 'center 25%', abajo: true, partido: true, pill: 'Navidad sin hinchazón', pre: 'Abres la carta y no sabes qué pedir', titulo: 'Qué pedir en el menú de Navidad', sub: 'Si te hinchas con facilidad.' },
       { tipo: 'menu', kicker: 'Aperitivos', titulo: 'Para *picar*', mejor: 'Langostinos y gambas cocidos o a la plancha, jamón, un poco de queso curado.', cuidado: 'Canapés y volovanes de pan u hojaldre, patés, salsa rosa o alioli, croquetas.', truco: 'Sírvete en un plato pequeño en vez de picar de las bandejas.' },
-      { tipo: 'menu', kicker: 'Sopas y caldos', titulo: 'Para *entrar en calor*', mejor: 'Consomé, caldo, sopa de galets o de marisco.', cuidado: 'Carn d’olla con garbanzos y col, si las legumbres te sientan mal.', truco: 'Un plato de caldo al principio te sacia y te ayuda a comer más despacio.' },
       { tipo: 'menu', kicker: 'Principales', titulo: 'El plato *fuerte*', mejor: 'Pescado al horno, pavo o pollo asado, cordero o cochinillo en ración pequeña con patata.', cuidado: 'Rellenos con castañas, ciruelas y cebolla, salsas con nata, canelones con mucha bechamel.', truco: 'Pide la salsa aparte y no repitas plato hasta pasados unos minutos.' },
       { tipo: 'menu', kicker: 'Dulces', titulo: 'El *turrón*', mejor: 'Uno o dos dulces que te encanten: un trozo de turrón, un polvorón, unas mandarinas.', cuidado: 'La bandeja a mano toda la sobremesa. Y ojo: los «sin azúcar» con maltitol o sorbitol suelen hinchar más.', truco: '¿Te apetece turrón? Un trozo pequeño, despacio y disfrutándolo.' },
       { tipo: 'menu', kicker: 'Bebida', titulo: 'Para *brindar*', mejor: 'Agua sin gas, una copa de vino, una infusión al final.', cuidado: 'Cava, sidra y refrescos en cantidad: el gas hincha. Mezclar bebidas.', truco: 'Brinda con tu copa de cava, y luego alterna con agua sin gas.' },
