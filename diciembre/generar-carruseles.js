@@ -87,7 +87,7 @@ const carruseles = [
   {
     carpeta: '2026-12-08-menu-navidad',
     slides: [
-      { tipo: 'portada', foto: 'IMG_9299.jpg', pos: 'center 35%', nota: true, pill: 'Navidad sin hinchazón', pre: 'Guárdalo para las comidas de estas fiestas', titulo: 'Qué comer en Navidad si te *hinchas*', sub: 'Plato a plato, del aperitivo al turrón.' },
+      { tipo: 'portada', foto: 'IMG_9299.jpg', pos: 'center 35%', nota: true, pill: 'Navidad sin hinchazón', pre: 'Guárdalo para estas fiestas', titulo: 'Qué comer en Navidad si te *hinchas*', sub: 'Plato a plato, del aperitivo al turrón.' },
       { tipo: 'menu', kicker: 'Aperitivos', titulo: 'Para *picar*', mejor: 'Langostinos y gambas cocidos o a la plancha, jamón, un poco de queso curado.', cuidado: 'Canapés y volovanes de pan u hojaldre, patés, salsa rosa o alioli, croquetas.', truco: 'Sírvete en un plato pequeño en vez de picar de las bandejas.' },
       { tipo: 'menu', kicker: 'Principales', titulo: 'El plato *fuerte*', mejor: 'Pescado al horno, pavo o pollo asado, cordero o cochinillo en ración pequeña con patata.', cuidado: 'Rellenos con castañas, ciruelas y cebolla, salsas con nata, canelones con mucha bechamel.', truco: 'Pide la salsa aparte y no repitas plato hasta pasados unos minutos.' },
       { tipo: 'menu', kicker: 'Dulces', titulo: 'El *turrón*', mejor: 'Uno o dos dulces que te encanten: un trozo de turrón, un polvorón, unas mandarinas.', cuidado: 'La bandeja a mano toda la sobremesa. Y ojo: los «sin azúcar» con maltitol o sorbitol suelen hinchar más.', truco: '¿Te apetece turrón? Un trozo pequeño, despacio y disfrutándolo.' },
