@@ -17,6 +17,24 @@ const fmt = s => s
 
 const carruseles = [
   {
+    carpeta: '2026-12-15-aperitivos-fodmap',
+    slides: [
+      { tipo: 'portada', foto: 'IMG_9790.jpg', pos: 'center 25%', abajo: true, deco: true, pill: 'Navidad sin hinchazón', pre: 'Para picar sin acabar hinchada', titulo: '6 aperitivos de Navidad *bajos en FODMAP*', sub: 'Fáciles y para toda la familia.' },
+      { tipo: 'tarjetas', kicker: 'Del mar', titulo: 'Para *empezar*', icono: 'num', tarjetas: [
+        ['Langostinos con salsa de yogur', 'Yogur sin lactosa, limón y eneldo. Sin ajo ni cebolla.'],
+        ['Pulpo a la gallega', 'Patata, pimentón y aceite de oliva. Así de sencillo.'],
+        ['Salmón ahumado sobre pepino', 'Con un poco de queso crema sin lactosa y cebollino.'],
+      ] },
+      { tipo: 'tarjetas', kicker: 'Para picar', titulo: 'Y tres *más*', icono: 'num', inicio: 4, tarjetas: [
+        ['Brochetas de queso curado', 'Con tomate cherry y aceitunas.'],
+        ['Huevos rellenos de atún', 'Con mayonesa y pimiento rojo. Sin cebolla.'],
+        ['Endivias con queso azul y nueces', 'Crujientes, rápidas y quedan preciosas.'],
+      ] },
+      { tipo: 'frase', kicker: 'Mi truco', titulo: 'Sabor a ajo *sin ajo*', cita: 'Dora el ajo en aceite y retíralo: el aceite coge el sabor, pero no los FODMAP. Y usa la parte verde de la cebolleta.' },
+      { tipo: 'cierre', titulo: '¿Cuál vas a preparar tú?', texto: 'Guárdalo para tus cenas de estas fiestas.', boton: ['Guárdalo y', 'SÍGUEME'] },
+    ],
+  },
+  {
     carpeta: '2026-11-27-lo-sano-que-te-hincha',
     slides: [
       { tipo: 'portada', foto: 'IMG_5318.jpg', pos: 'center 30%', abajo: true, partido: true, bajo: true, pill: 'Hinchazón y SIBO', pre: 'Lo hacías por cuidarte…', titulo: 'Lo «sano» que te está hinchando', sub: 'No todo lo sano le sienta bien a tu tripa.' },
