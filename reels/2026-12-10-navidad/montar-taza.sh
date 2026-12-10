@@ -7,3 +7,4 @@ mk(){ out=$1; shift; i=0; : > lista.txt; while [ $# -gt 0 ]; do i=$((i+1)); cort
  ffmpeg -v error -y -f concat -safe 0 -i lista.txt -c copy $out; rm -f tmp*.mp4 lista.txt; }
 mk reel-taza-jersey.mp4  v03 48.4 2.2   v03 42.8 2.6  v03 98.4 2.6
 mk reel-taza-pijama.mp4  v13 44.0 2.2   v13 13.0 2.6  v13 60.0 2.6
+mk reel-taza-jersey-plano-abierto.mp4  v20 9.0 2.2   v20 37.0 2.6  v20 58.6 2.4
