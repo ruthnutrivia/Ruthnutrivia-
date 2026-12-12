@@ -2,10 +2,10 @@
 
 Formato: vídeo de 6-8 s, un solo plano tranquilo (B-roll), texto centrado en medio.
 
-## Texto en pantalla (recomendado)
-Llevas tiempo hinchada aunque comas sano…
-Este mes acompaño a 5 mujeres a volver a comer sin miedo y sin hinchazón.
-Escríbeme VALORACIÓN y lo vemos en una llamada gratuita.
+## Texto en pantalla (ELEGIDO por Ruth)
+¿Y si dejaras de quitar alimentos y empezaras a entender tu digestión?
+Busco 5 mujeres con hinchazón que quieran volver a disfrutar de la comida.
+Escribe VALORACIÓN y agendamos una sesión gratis.
 
 ## Alternativas
 B) Comer sin miedo a hincharte es posible.
